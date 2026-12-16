@@ -28,6 +28,7 @@ ENV CARGO_INCREMENTAL=0
 ENV RUST_BACKTRACE=short
 
 RUN cargo fetch
+RUN cd /app/src/tracing/test-log-support && cargo fetch
 RUN cargo build -p tracing --tests
 
 # If install/build steps touched tracked files, reset them so bug.patch applies cleanly
